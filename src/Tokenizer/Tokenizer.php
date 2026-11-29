@@ -167,7 +167,7 @@ abstract class Tokenizer
      *                                                            or an array of string (like match_url)
      * @param      string                               $delim    List of delimiters to use for the tokenization
      *
-     * @return     array<array-key, array{elem: string, prefix: string, final: bool}>|array<string>  Array of tokens or array of strings
+     * @return     list<array{elem: string, prefix: string, final: bool}|string>  Array of tokens or array of strings
      */
     public function default_tokenize(array $t, string $prefix = '', string $type = 'token', string $delim = ''): array
     {

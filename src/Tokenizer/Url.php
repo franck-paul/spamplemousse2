@@ -49,6 +49,8 @@ class Url extends Tokenizer
             $pos        = mb_strpos($str, $url);
             $result[]   = mb_substr($str, 0, (int) $pos);
             $matched_ip = $matches[3] ?? '';    // @phpstan-ignore nullCoalesce.offset
+
+            // @phpstan-ignore notIdentical.alwaysTrue
             if ($matched_ip !== '' && $matched_ip !== '0') {
                 $result[] = $matched_ip;
             } else { // we matched a domain name
