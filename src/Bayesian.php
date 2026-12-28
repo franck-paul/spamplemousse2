@@ -576,14 +576,14 @@ class Bayesian
     public static function feedCorpus(int $limit, int $offset): void
     {
         if (App::task()->checkContext('FRONTEND')) {
-            App::frontend()->spamplemousse2_bayes ??= new Bayesian();
+            App::frontend()->spamplemousse2_bayes ??= new self();
 
             /**
              * @var        Bayesian
              */
             $bayes = App::frontend()->spamplemousse2_bayes;
         } else {
-            App::backend()->spamplemousse2_bayes ??= new Bayesian();
+            App::backend()->spamplemousse2_bayes ??= new self();
 
             /**
              * @var        Bayesian
